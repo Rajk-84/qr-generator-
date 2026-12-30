@@ -319,6 +319,8 @@
         if(type==='map') return document.getElementById('mapLocation')?.value.trim()?`https://maps.google.com/?q=${encodeURIComponent(document.getElementById('mapLocation').value.trim())}`:"";
         if(type==='vcard') { let n=document.getElementById('vcardName')?.value.trim()||"", p=document.getElementById('vcardPhone')?.value.trim()||"", e=document.getElementById('vcardEmail')?.value.trim()||"", o=document.getElementById('vcardOrg')?.value.trim()||""; if(!n&&!p&&!e) return ""; let v="BEGIN:VCARD\nVERSION:3.0\n"; if(n) v+=`FN:${n}\nN:${n};;;\n`; if(p) v+=`TEL:${p}\n`; if(e) v+=`EMAIL:${e}\n`; if(o) v+=`ORG:${o}\n`; v+="END:VCARD"; return v; }
         return "";
+        if(type==='youtube') return document.getElementById('youtubeLink')?.value.trim() || "";
+if(type==='telegram') { let tg = document.getElementById('telegramLink')?.value.trim() || ""; return tg.startsWith('http') ? tg : 'https://t.me/' + tg.replace('@', ''); }
     }
     function renderDynamicFields() {
         const type = qrTypeSelect.value;
@@ -337,7 +339,10 @@
         else if(type==='twitter') html=`<label>Twitter Username</label><input id="twitterHandle" placeholder="username">`;
         else if(type==='map') html=`<label>Location</label><input id="mapLocation" placeholder="Eiffel Tower">`;
         else if(type==='vcard') html=`<label>Full Name</label><input id="vcardName"><label>Phone</label><input id="vcardPhone"><label>Email</label><input id="vcardEmail"><label>Organization</label><input id="vcardOrg">`;
+        else if(type==='youtube') html=`<label>YouTube Video Link</label><input type="url" id="youtubeLink" placeholder="https://youtu.be/...">`;
+else if(type==='telegram') html=`<label>Telegram Username / Link</label><input type="text" id="telegramLink" placeholder="@username ya https://t.me/...">`;
         dynamicArea.innerHTML = html;
+        
     }
     generateBtn.addEventListener('click', ()=>{ const data=getCurrentQRData(); if(data) buildQR(data); else document.getElementById('qrMessage').innerHTML="❌ Fill required fields"; });
     downloadBtn.addEventListener('click', async()=>{ const qrDiv=document.getElementById('qrcode'); if(!qrDiv.children.length){ alert("Generate QR first"); return; } const canvas=await html2canvas(qrDiv,{scale:4,backgroundColor:'#ffffff'}); const link=document.createElement('a'); link.download='multiQR.png'; link.href=canvas.toDataURL(); link.click(); });
